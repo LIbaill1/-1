@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI性格测试报告</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-text">MBTI性格测试</span>
+                    <span class="logo-subtitle">专业性格评估平台</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="test.html">重新测试</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 支付弹窗 -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-modal-content">
+            <div class="payment-header">
+                <h2>支付查看报告</h2>
+                <p class="payment-tip">请支付 0.1 元后查看完整报告</p>
+            </div>
+            <div class="payment-qrcode">
+                <img src="payment-qrcode.jpg" alt="收款码" id="qrcodeImage" onerror="handleQRCodeError(this)">
+                <p class="qrcode-tip">请使用微信或支付宝扫描上方二维码支付</p>
+            </div>
+            <div class="payment-actions">
+                <button class="btn btn-primary" id="confirmPaymentBtn">我已支付，确认查看</button>
+                <button class="btn btn-secondary" id="cancelPaymentBtn">取消</button>
+            </div>
+            
+            <!-- 二次确认弹窗 -->
+            <div class="payment-confirm-modal" id="paymentConfirmModal" style="display: none;">
+                <div class="payment-confirm-content">
+                    <h3>只需 0.1 元即可查看报告</h3>
+                    <p>完整报告包含详细的性格分析、职业建议和发展方向，仅需 0.1 元即可解锁全部内容。</p>
+                    <div class="payment-confirm-actions">
+                        <button class="btn btn-primary" id="confirmAgainBtn">确认支付</button>
+                        <button class="btn btn-secondary" id="finalCancelBtn">拒绝支付</button>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-notice">
+                <p>支付完成后，请点击"我已支付，确认查看"按钮查看报告</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 报告页面 -->
+    <section class="report-section">
+        <div class="container">
+            <div class="report-header">
+                <h1>你的MBTI性格测试报告</h1>
+                <div class="report-actions">
+                    <button class="btn btn-secondary" id="downloadBtn">下载PDF</button>
+                    <button class="btn btn-secondary" id="shareBtn">分享报告</button>
+                </div>
+            </div>
+
+            <!-- 报告内容 -->
+            <div class="report-content" id="reportContent" style="display: none;">
+                <!-- 报告将动态生成 -->
+            </div>
+            
+            <!-- 未支付提示 -->
+            <div class="payment-required" id="paymentRequired">
+                <div class="payment-required-content">
+                    <h2>需要支付查看报告</h2>
+                    <p>请完成支付后查看完整报告内容</p>
+                    <button class="btn btn-primary" id="showPaymentBtn">立即支付</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 处理收款码图片加载错误
+        function handleQRCodeError(img) {
+            console.error('收款码图片加载失败，请确保图片文件 payment-qrcode.jpg 存在于项目文件夹中');
+            img.style.display = 'none';
+            const container = img.parentElement;
+            const errorMsg = document.createElement('p');
+            errorMsg.className = 'qrcode-error';
+            errorMsg.textContent = '收款码图片加载失败，请检查图片路径';
+            errorMsg.style.color = 'var(--accent-color)';
+            errorMsg.style.marginTop = '1rem';
+            container.appendChild(errorMsg);
+        }
+    </script>
+
+    <script src="test-data.js"></script>
+    <script src="report-templates.js"></script>
+    <script src="report-script.js"></script>
+</body>
+</html>
+

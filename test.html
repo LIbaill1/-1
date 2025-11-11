@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI性格测试 - 开始测试</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-text">MBTI性格测试</span>
+                    <span class="logo-subtitle">专业性格评估平台</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="index.html#about">关于MBTI</a></li>
+                <li><a href="index.html#knowledge">知识库</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 测试页面 -->
+    <section class="test-section">
+        <div class="container">
+            <div class="test-header">
+                <h1>MBTI性格测试</h1>
+                <p class="test-intro">请根据你的真实情况选择最符合你的选项。测试共50道题，每批显示10道题，你可以随时暂停保存进度。</p>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="currentQuestion">0</span> / <span id="totalQuestions">50</span>
+                </div>
+            </div>
+
+            <!-- 测试题目 -->
+            <div class="test-container" id="testContainer">
+                <!-- 题目将动态加载 -->
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="test-controls">
+                <button class="btn btn-secondary" id="prevBtn" style="display: none;">上一批</button>
+                <button class="btn btn-primary" id="nextBtn" style="display: none;">下一批</button>
+                <button class="btn btn-primary" id="submitBtn" style="display: none;">提交测试</button>
+                <button class="btn btn-secondary" id="pauseBtn">暂停测试</button>
+            </div>
+
+            <!-- 暂停提示 -->
+            <div class="pause-notice" id="pauseNotice" style="display: none;">
+                <p>测试已暂停，你的进度已保存。你可以随时返回继续完成测试。</p>
+                <a href="index.html" class="btn btn-primary">返回首页</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="test-data.js"></script>
+    <script src="test-script.js"></script>
+</body>
+</html>
+
